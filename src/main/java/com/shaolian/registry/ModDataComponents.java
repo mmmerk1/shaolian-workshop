@@ -14,7 +14,7 @@ public class ModDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<CastData>> CAST_DATA =
             DATA_COMPONENTS.registerComponentType("cast_data", builder -> builder
                     .persistent(CastData.CODEC)
-                    .networkSynthetic());
+                    .build());
 
     public static void register(IEventBus bus) {
         DATA_COMPONENTS.register(bus);

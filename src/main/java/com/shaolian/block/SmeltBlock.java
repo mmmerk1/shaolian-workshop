@@ -25,6 +25,11 @@ public class SmeltBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected com.mojang.serialization.MapCodec<? extends BaseEntityBlock> codec() {
+        return simpleCodec(SmeltBlock::new);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new SmeltBlockEntity(pos, state);
     }
@@ -55,7 +60,7 @@ public class SmeltBlock extends BaseEntityBlock {
         }
         if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof SmeltBlockEntity be) {
             serverPlayer.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                    (id, inv, p) -> new SmeltMenu(id, inv, be),
+                    (id, inv, p) -> new SmeltMenu(id, inv, be, be.getData()),
                     Component.translatable("container.shaolian.smelt")), pos);
         }
         return InteractionResult.CONSUME;

@@ -28,7 +28,7 @@ public class CastItem extends Item {
             return Component.translatable("item.shaolian.cast_item");
         }
         String material = Component.translatable("material.shaolian." + data.primaryMaterial()).getString();
-        String shape = Component.translatable("shape.shaolian." + data.shape).getString();
+        String shape = Component.translatable("shape.shaolian." + data.shape()).getString();
         return Component.literal(material + shape);
     }
 

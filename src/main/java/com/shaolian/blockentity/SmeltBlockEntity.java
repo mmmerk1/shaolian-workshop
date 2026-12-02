@@ -19,13 +19,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.minecraft.core.NonNullList;
 
 public class SmeltBlockEntity extends BlockEntity implements Container, MenuProvider {
     public static final int SMELT_TIME = 200;
     public static final int FLUID_PER_ITEM = 250;
     public static final int TANK_CAPACITY = 8000;
 
-    private final ItemStack[] items = new ItemStack[]{ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    private final NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
     public final FluidTank tank = new FluidTank(TANK_CAPACITY);
 
     private int progress;
@@ -94,7 +96,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
             if (be.progress >= SMELT_TIME) {
                 be.progress = 0;
                 be.items[0].shrink(1);
-                be.tank.fill(new FluidStack(com.shaolian.registry.ModFluids.SMELT_FLUID.get(), FLUID_PER_ITEM), FluidAction.EXECUTE);
+                be.tank.fill(new FluidStack(com.shaolian.registry.ModFluids.SMELT_FLUID.get(), FLUID_PER_ITEM), IFluidHandler.FluidAction.EXECUTE);
                 be.energyStored = Math.min(be.energyCapacity, be.energyStored + 200);
             }
             changed = true;
@@ -138,7 +140,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
 
     @Override
     public int getContainerSize() {
-        return items.length;
+        return items.size();
     }
 
     @Override
@@ -183,7 +185,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
 
     @Override
     public void clearContent() {
-        java.util.Arrays.fill(items, ItemStack.EMPTY);
+        java.util.Collections.fill(items, ItemStack.EMPTY);
     }
 
     @Override
@@ -224,6 +226,6 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new SmeltMenu(id, inventory, this);
+        return new SmeltMenu(id, inventory, this, getData());
     }
 }

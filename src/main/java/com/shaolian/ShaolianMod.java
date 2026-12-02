@@ -31,7 +31,7 @@ public class ShaolianMod {
     }
 
     @EventBusSubscriber(modid = MOD_ID, bus = EventBusSubscriber.Bus.MOD)
-    public static class Capabilities {
+    public static class ModCapabilities {
         @SubscribeEvent
         public static void register(RegisterCapabilitiesEvent event) {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.SMELT_BLOCK.get(),

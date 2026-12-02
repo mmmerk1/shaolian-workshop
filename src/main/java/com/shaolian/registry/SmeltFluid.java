@@ -8,6 +8,8 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.core.BlockPos;
@@ -63,6 +65,11 @@ public abstract class SmeltFluid extends FlowingFluid {
     protected BlockState createLegacyBlock(FluidState state) {
         return ModBlocks.SMELT_FLUID_BLOCK.get().defaultBlockState()
                 .setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
+    }
+
+    @Override
+    public boolean canBeReplacedWith(FluidState state, BlockGetter level, BlockPos pos, net.minecraft.world.level.material.Fluid fluid, Direction direction) {
+        return direction == Direction.DOWN && !isSame(fluid);
     }
 
     @Override
