@@ -72,12 +72,12 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         boolean changed = false;
 
         if (be.fuelTicks <= 0) {
-            ItemStack fuel = be.items[1];
+            ItemStack fuel = be.items.get(1);
             int burn = burnTime(fuel);
             if (burn > 0) {
                 be.fuelTicks = burn;
                 if (fuel.is(Items.LAVA_BUCKET)) {
-                    be.items[1] = new ItemStack(Items.BUCKET);
+                    be.items.get(1) = new ItemStack(Items.BUCKET);
                 } else {
                     fuel.shrink(1);
                 }
@@ -86,7 +86,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         }
 
         boolean canSmelt = be.fuelTicks > 0
-                && !be.items[0].isEmpty()
+                && !be.items.get(0).isEmpty()
                 && be.tank.getFluidAmount() + FLUID_PER_ITEM <= be.tank.getCapacity()
                 && be.energyStored < be.energyCapacity;
 
@@ -95,7 +95,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
             be.progress++;
             if (be.progress >= SMELT_TIME) {
                 be.progress = 0;
-                be.items[0].shrink(1);
+                be.items.get(0).shrink(1);
                 be.tank.fill(new FluidStack(com.shaolian.registry.ModFluids.SMELT_FLUID.get(), FLUID_PER_ITEM), IFluidHandler.FluidAction.EXECUTE);
                 be.energyStored = Math.min(be.energyCapacity, be.energyStored + 200);
             }
@@ -155,7 +155,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
 
     @Override
     public ItemStack getItem(int slot) {
-        return items[slot];
+        return items.get(slot);
     }
 
     @Override
@@ -174,7 +174,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
 
     @Override
     public void setItem(int slot, ItemStack stack) {
-        items[slot] = stack;
+        items.set(slot, stack);
         setChanged();
     }
 
