@@ -77,7 +77,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
             if (burn > 0) {
                 be.fuelTicks = burn;
                 if (fuel.is(Items.LAVA_BUCKET)) {
-                    be.items.get(1) = new ItemStack(Items.BUCKET);
+                    be.items.set(1, new ItemStack(Items.BUCKET));
                 } else {
                     fuel.shrink(1);
                 }
