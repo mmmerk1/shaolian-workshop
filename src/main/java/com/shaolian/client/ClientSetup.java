@@ -13,5 +13,6 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.SMELT.get(), SmeltScreen::new);
+        event.register(ModMenus.UPGRADE.get(), UpgradeTableScreen::new);
     }
 }

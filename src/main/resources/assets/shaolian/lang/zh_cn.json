@@ -29,5 +29,13 @@
   "shape.shaolian.boots": "靴子",
   "material.shaolian.smelt": "烧炼",
   "material.shaolian.water": "水",
-  "material.shaolian.lava": "岩浆"
+  "material.shaolian.lava": "岩浆",
+  "item.shaolian.energy_tube_left": "左管能量升级",
+  "item.shaolian.energy_tube_right": "右管能量升级",
+  "container.shaolian.upgrade": "升级工作台",
+  "button.shaolian.upgrade_left": "升左管",
+  "button.shaolian.upgrade_right": "升右管",
+  "text.shaolian.upgrade_hint": "模板 + 能量管 → 点按钮选边",
+  "message.shaolian.upgrade_installed": "升级已安装",
+  "message.shaolian.upgrade_full": "该侧升级已达上限（4 个）"
 }

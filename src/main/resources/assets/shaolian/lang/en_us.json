@@ -29,5 +29,13 @@
   "shape.shaolian.boots": "Boots",
   "material.shaolian.smelt": "Smelt",
   "material.shaolian.water": "Water",
-  "material.shaolian.lava": "Lava"
+  "material.shaolian.lava": "Lava",
+  "item.shaolian.energy_tube_left": "Left Energy Upgrade",
+  "item.shaolian.energy_tube_right": "Right Energy Upgrade",
+  "container.shaolian.upgrade": "Upgrade Table",
+  "button.shaolian.upgrade_left": "Upgrade L",
+  "button.shaolian.upgrade_right": "Upgrade R",
+  "text.shaolian.upgrade_hint": "Template + tube -> pick a side",
+  "message.shaolian.upgrade_installed": "Upgrade installed",
+  "message.shaolian.upgrade_full": "That side is maxed out (4)"
 }

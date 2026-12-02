@@ -46,13 +46,45 @@ public class SmeltBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        boolean left = stack.is(com.shaolian.registry.ModItems.ENERGY_TUBE_LEFT.get());
+        boolean right = stack.is(com.shaolian.registry.ModItems.ENERGY_TUBE_RIGHT.get());
+        if (!left && !right) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (MultiblockPattern.findAnchor(level, pos) == null) {
+            player.displayClientMessage(Component.translatable("message.shaolian.not_formed"), true);
+            return ItemInteractionResult.CONSUME;
+        }
+        if (level.getBlockEntity(pos) instanceof com.shaolian.blockentity.SmeltBlockEntity be) {
+            if (be.installUpgrade(left, 4)) {
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.displayClientMessage(Component.translatable("message.shaolian.upgrade_installed"), true);
+            } else {
+                player.displayClientMessage(Component.translatable("message.shaolian.upgrade_full"), true);
+            }
+        }
+        return ItemInteractionResult.CONSUME;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
+        }
+        if (player.isShiftKeyDown() && player.getMainHandItem().isEmpty()
+                && level.getBlockEntity(pos) instanceof com.shaolian.blockentity.SmeltBlockEntity upgraded) {
+            net.minecraft.world.item.ItemStack removed = upgraded.removeUpgrade();
+            if (!removed.isEmpty()) {
+                if (!player.getInventory().add(removed)) {
+                    player.drop(removed, false);
+                }
+                return InteractionResult.CONSUME;
+            }
         }
         if (MultiblockPattern.findAnchor(level, pos) == null) {
             player.displayClientMessage(Component.translatable("message.shaolian.not_formed"), true);

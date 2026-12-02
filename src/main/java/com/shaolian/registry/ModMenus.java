@@ -24,6 +24,15 @@ public class ModMenus {
                 return SmeltMenu.empty(id, inventory);
             }));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<com.shaolian.menu.UpgradeTableMenu>> UPGRADE = MENUS.register("upgrade",
+            () -> IMenuTypeExtension.create((id, inventory, buf) -> {
+                BlockPos pos = buf.readBlockPos();
+                if (inventory.player.level().getBlockEntity(pos) instanceof com.shaolian.blockentity.UpgradeTableBlockEntity be) {
+                    return new com.shaolian.menu.UpgradeTableMenu(id, inventory, be);
+                }
+                return com.shaolian.menu.UpgradeTableMenu.empty(id, inventory);
+            }));
+
     public static void register(IEventBus bus) {
         MENUS.register(bus);
     }

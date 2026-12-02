@@ -44,6 +44,10 @@ public class ModItems {
 
     public static final DeferredItem<Item> ENERGY_TUBE = ITEMS.registerSimpleItem("energy_tube", new Item.Properties());
 
+    public static final DeferredItem<Item> ENERGY_TUBE_LEFT = ITEMS.registerSimpleItem("energy_tube_left", new Item.Properties());
+
+    public static final DeferredItem<Item> ENERGY_TUBE_RIGHT = ITEMS.registerSimpleItem("energy_tube_right", new Item.Properties());
+
     public static final DeferredItem<Item> FAUCET_UPGRADE_CARD = ITEMS.registerSimpleItem("faucet_upgrade_card", new Item.Properties());
 
     public static final DeferredItem<Item> UPGRADE_TEMPLATE = ITEMS.registerSimpleItem("upgrade_template", new Item.Properties());

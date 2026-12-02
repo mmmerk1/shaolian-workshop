@@ -23,6 +23,11 @@ public class ModBlockEntities {
                     .of(CastingTableBlockEntity::new, ModBlocks.CASTING_TABLE.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.shaolian.blockentity.UpgradeTableBlockEntity>> UPGRADE_TABLE =
+            BLOCK_ENTITIES.register("upgrade_table", () -> BlockEntityType.Builder
+                    .of(com.shaolian.blockentity.UpgradeTableBlockEntity::new, ModBlocks.UPGRADE_TABLE.get())
+                    .build(null));
+
     public static void register(IEventBus bus) {
         BLOCK_ENTITIES.register(bus);
     }

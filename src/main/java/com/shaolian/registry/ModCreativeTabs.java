@@ -27,6 +27,8 @@ public class ModCreativeTabs {
                         output.accept(ModItems.CASTING_TABLE.get());
                         output.accept(ModItems.UPGRADE_TABLE.get());
                         output.accept(ModItems.ENERGY_TUBE.get());
+                        output.accept(ModItems.ENERGY_TUBE_LEFT.get());
+                        output.accept(ModItems.ENERGY_TUBE_RIGHT.get());
                         output.accept(ModItems.FAUCET_UPGRADE_CARD.get());
                         output.accept(ModItems.UPGRADE_TEMPLATE.get());
                         ModItems.TEMPLATES.values().forEach(item -> output.accept(item.get()));

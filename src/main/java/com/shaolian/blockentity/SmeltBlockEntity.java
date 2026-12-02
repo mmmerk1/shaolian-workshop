@@ -33,14 +33,15 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
     private int progress;
     private int fuelTicks;
     private int energyStored;
-    private int energyCapacity = 10000;
+    private int leftUpgrades;
+    private int rightUpgrades;
 
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
             return switch (index) {
                 case 0 -> energyStored;
-                case 1 -> energyCapacity;
+                case 1 -> energyCapacity();
                 case 2 -> tank.getFluidAmount();
                 case 3 -> progress;
                 case 4 -> tank.getCapacity();
@@ -88,7 +89,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         boolean canSmelt = be.fuelTicks > 0
                 && !be.items.get(0).isEmpty()
                 && be.tank.getFluidAmount() + FLUID_PER_ITEM <= be.tank.getCapacity()
-                && be.energyStored < be.energyCapacity;
+                && be.energyStored < be.energyCapacity();
 
         if (canSmelt) {
             be.fuelTicks--;
@@ -97,7 +98,7 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
                 be.progress = 0;
                 be.items.get(0).shrink(1);
                 be.tank.fill(new FluidStack(com.shaolian.registry.ModFluids.SMELT_FLUID.get(), FLUID_PER_ITEM), IFluidHandler.FluidAction.EXECUTE);
-                be.energyStored = Math.min(be.energyCapacity, be.energyStored + 200);
+                be.energyStored = Math.min(be.energyCapacity(), be.energyStored + 200);
             }
             changed = true;
         } else if (be.progress > 0) {
@@ -132,8 +133,42 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         return energyStored;
     }
 
+    public int energyCapacity() {
+        return 10000 + leftUpgrades * 5000 + rightUpgrades * 5000;
+    }
+
     public int getEnergyCapacity() {
-        return energyCapacity;
+        return energyCapacity();
+    }
+
+    public boolean installUpgrade(boolean left, int max) {
+        if (left) {
+            if (leftUpgrades >= max) {
+                return false;
+            }
+            leftUpgrades++;
+        } else {
+            if (rightUpgrades >= max) {
+                return false;
+            }
+            rightUpgrades++;
+        }
+        setChanged();
+        return true;
+    }
+
+    public ItemStack removeUpgrade() {
+        if (rightUpgrades > 0) {
+            rightUpgrades--;
+            setChanged();
+            return new ItemStack(com.shaolian.registry.ModItems.ENERGY_TUBE_RIGHT.get());
+        }
+        if (leftUpgrades > 0) {
+            leftUpgrades--;
+            setChanged();
+            return new ItemStack(com.shaolian.registry.ModItems.ENERGY_TUBE_LEFT.get());
+        }
+        return ItemStack.EMPTY;
     }
 
     // ---- Container ----
@@ -203,7 +238,8 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         tag.putInt("Progress", progress);
         tag.putInt("Fuel", fuelTicks);
         tag.putInt("Energy", energyStored);
-        tag.putInt("EnergyCap", energyCapacity);
+        tag.putInt("LeftUpgrades", leftUpgrades);
+        tag.putInt("RightUpgrades", rightUpgrades);
     }
 
     @Override
@@ -214,7 +250,8 @@ public class SmeltBlockEntity extends BlockEntity implements Container, MenuProv
         progress = tag.getInt("Progress");
         fuelTicks = tag.getInt("Fuel");
         energyStored = tag.getInt("Energy");
-        energyCapacity = tag.contains("EnergyCap") ? tag.getInt("EnergyCap") : 10000;
+        leftUpgrades = tag.getInt("LeftUpgrades");
+        rightUpgrades = tag.getInt("RightUpgrades");
     }
 
     // ---- MenuProvider ----
