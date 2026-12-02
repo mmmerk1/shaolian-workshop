@@ -21,6 +21,15 @@ public class ModCreativeTabs {
                         output.accept(ModItems.FORGING_INGOT.get());
                         output.accept(ModItems.FORGING_ORE.get());
                         output.accept(ModItems.SMELT_BLOCK.get());
+                        output.accept(ModItems.SMELT_FAUCET.get());
+                        output.accept(ModItems.SMELT_PIPE.get());
+                        output.accept(ModItems.SMELT_BUCKET.get());
+                        output.accept(ModItems.CASTING_TABLE.get());
+                        output.accept(ModItems.UPGRADE_TABLE.get());
+                        output.accept(ModItems.ENERGY_TUBE.get());
+                        output.accept(ModItems.FAUCET_UPGRADE_CARD.get());
+                        output.accept(ModItems.UPGRADE_TEMPLATE.get());
+                        ModItems.TEMPLATES.values().forEach(item -> output.accept(item.get()));
                     })
                     .build());
 

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "shaolian:forging_ingot"
+    },
+    "C": {
+      "item": "minecraft:smithing_table"
+    }
+  },
+  "result": {
+    "id": "shaolian:upgrade_table",
+    "count": 1
+  }
+}

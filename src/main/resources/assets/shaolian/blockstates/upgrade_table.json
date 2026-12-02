@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "shaolian:block/upgrade_table"
+    }
+  }
+}

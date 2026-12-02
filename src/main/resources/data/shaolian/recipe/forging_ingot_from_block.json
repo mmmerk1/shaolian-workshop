@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "shaolian:smelt_block"
+    }
+  ],
+  "result": {
+    "id": "shaolian:forging_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGR"
+  ],
+  "key": {
+    "I": {
+      "item": "shaolian:forging_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "shaolian:energy_tube",
+    "count": 2
+  }
+}

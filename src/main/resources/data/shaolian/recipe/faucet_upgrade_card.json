@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PG",
+    "##"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "#": {
+      "item": "shaolian:forging_ingot"
+    }
+  },
+  "result": {
+    "id": "shaolian:faucet_upgrade_card",
+    "count": 1
+  }
+}
